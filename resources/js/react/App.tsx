@@ -9,7 +9,6 @@ import { MenuBuilder } from './views/MenuBuilder'
 import { TrashView } from './views/TrashView'
 import { SecurityView } from './views/SecurityView'
 import { TwoFactorChallenge } from './views/TwoFactorChallenge'
-import { SubmissionsView, SubmissionView } from './views/SubmissionsView'
 
 function NotFound() {
   const { app } = useApp()
@@ -74,10 +73,6 @@ export function App() {
 
   if (segments.length === 2 && second === 'create') {
     return <DocumentView key={`${uri}:create`} uri={uri} />
-  }
-
-  if (uri === 'forms' && third === 'submissions') {
-    return segments.length === 3 ? <SubmissionsView key={second} formId={second} /> : <SubmissionView key={segments[3]} formId={second} id={segments[3]} />
   }
 
   if (uri === 'menus' && third === 'edit') {

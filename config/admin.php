@@ -4,7 +4,6 @@ use Minio\Http\Controllers\Admin\ActivityController;
 use Minio\Http\Controllers\Admin\BlockTypeController;
 use Minio\Http\Controllers\Admin\EmailTemplateController;
 use Minio\Http\Controllers\Admin\FieldGroupController;
-use Minio\Http\Controllers\Admin\FormController;
 use Minio\Http\Controllers\Admin\MenuController;
 use Minio\Http\Controllers\Admin\PageController;
 use Minio\Http\Controllers\Admin\PermissionController;
@@ -12,7 +11,6 @@ use Minio\Http\Controllers\Admin\RedirectController;
 use Minio\Http\Controllers\Admin\RoleController;
 use Minio\Http\Controllers\Admin\UserController;
 use Minio\Http\Controllers\Admin\WebhookController;
-use Minio\Models\Form;
 use Minio\Models\Page;
 use Minio\Models\Permission;
 use Minio\Models\Role;
@@ -235,7 +233,6 @@ return [
                 ],
 
                 ['resource' => 'menus'],
-                ['resource' => 'forms'],
             ],
         ],
 
@@ -288,7 +285,6 @@ return [
             ['resource' => 'pages', 'icon' => 'cube'],
             ['resource' => 'roles'],
             ['resource' => 'permissions'],
-            ['resource' => 'forms', 'icon' => 'document'],
         ],
     ],
 

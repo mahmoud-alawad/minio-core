@@ -14,7 +14,6 @@ use Minio\Console\InstallCommand;
 use Minio\Console\MakeCollection;
 use Minio\Console\PublishScheduledPages;
 use Minio\Console\SyncCollections;
-use Minio\Events\FormSubmitted;
 use Minio\Events\PagePublished;
 use Minio\Events\ResourceDeleted;
 use Minio\Events\ResourceSaved;
@@ -30,7 +29,6 @@ use Minio\Http\Middleware\SiteLocaleDefault;
 use Minio\Http\Middleware\TrackPageVisit;
 use Minio\Listeners\DispatchWebhooks;
 use Minio\Listeners\RecordActivity;
-use Minio\Listeners\SendFormNotification;
 use Minio\Models\Page;
 use Minio\Plugins\PluginManager;
 use Minio\Services\Admin\AdminDashboardService;
@@ -42,7 +40,6 @@ use Minio\Services\Admin\MailSettingsService;
 use Minio\Services\Admin\RelationService;
 use Minio\Services\Admin\UploadService;
 use Minio\Services\Admin\ValidationService;
-use Minio\Services\FormSubmissionService;
 use Minio\Services\LocalizationManager;
 use Minio\Services\MediaStorage;
 use Minio\Services\Pages\RedirectRecorder;
@@ -83,7 +80,6 @@ class MinioServiceProvider extends ServiceProvider
         $this->app->singleton(BlockRegistry::class);
         $this->app->singleton(AdminDashboardService::class);
         $this->app->singleton(AnalyticsService::class);
-        $this->app->singleton(FormSubmissionService::class);
 
         /*
         |--------------------------------------------------------------------------
@@ -248,7 +244,6 @@ class MinioServiceProvider extends ServiceProvider
 
     private function registerEventListeners(): void
     {
-        Event::listen(FormSubmitted::class, SendFormNotification::class);
         Event::listen(ResourceSaved::class, RecordActivity::class);
         Event::listen(ResourceDeleted::class, RecordActivity::class);
         Event::listen(ResourceSaved::class, DispatchWebhooks::class);

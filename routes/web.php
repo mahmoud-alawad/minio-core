@@ -3,7 +3,6 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Minio\Facades\Localization;
-use Minio\Http\Controllers\FormSubmissionController;
 use Minio\Http\Controllers\PageController;
 use Minio\Http\Controllers\SitemapController;
 use Minio\Services\LocalizationManager;
@@ -102,22 +101,3 @@ if (Localization::hidesDefaultLocaleInURL()) {
         });
 }
 
-/*
-|--------------------------------------------------------------------------
-| Public form routes
-|--------------------------------------------------------------------------
-|
-| Registered after the page routes but before the booted() fallback, so the
-| "{form:key}" segment resolves against the forms table via route-model
-| binding. A form is only reachable when its status is "active".
-|
-*/
-
-Route::get('forms/{form:key}', [FormSubmissionController::class, 'show'])
-    ->where('form', '[A-Za-z0-9_-]+')
-    ->middleware('site.track')
-    ->name('forms.show');
-
-Route::post('forms/{form:key}', [FormSubmissionController::class, 'store'])
-    ->middleware('throttle:5,1')
-    ->name('forms.submit');
