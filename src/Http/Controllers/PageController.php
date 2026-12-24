@@ -1,15 +1,15 @@
 <?php
 
-namespace Minio\\Http\\Controllers;
+namespace Minio\Http\Controllers;
 
-use Illuminate\\Contracts\\View\\View;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Minio\\Facades\\Cms;
-use Minio\\Facades\\Localization;
-use Minio\\Models\\Redirect;
-use Minio\\Services\\CollectionViewResolver;
-use Minio\\Services\\PageResolver;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Minio\Facades\Cms;
+use Minio\Facades\Localization;
+use Minio\Models\Redirect;
+use Minio\Services\CollectionViewResolver;
+use Minio\Services\PageResolver;
 use UnexpectedValueException;
 
 /**
