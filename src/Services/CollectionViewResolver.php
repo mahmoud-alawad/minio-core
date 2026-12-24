@@ -1,9 +1,9 @@
 <?php
 
-namespace Minio\\Services;
+namespace Minio\Services;
 
-use Illuminate\\Contracts\\View\\Factory as ViewFactory;
-use Minio\\Facades\\Cms;
+use Illuminate\Contracts\View\Factory as ViewFactory;
+use Minio\Facades\Cms;
 use UnexpectedValueException;
 
 /**
