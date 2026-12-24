@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Minio\Facades\Cms;
 use Minio\Facades\Localization;
 use Minio\Models\Redirect;
+use Minio\Services\CollectionViewResolver;
 use Minio\Services\PageResolver;
 use UnexpectedValueException;
 
@@ -19,7 +20,10 @@ use UnexpectedValueException;
  */
 class PageController extends Controller
 {
-    public function __construct(private readonly PageResolver $pages) {}
+    public function __construct(
+        private readonly PageResolver $pages,
+        private readonly CollectionViewResolver $collectionViews,
+    ) {}
 
     /**
      * Frontend homepage: a simple listing of the currently published pages.
@@ -50,7 +54,9 @@ class PageController extends Controller
 
         abort_if(! $page, 404);
 
-        return $this->render('site.show', ['page' => $page], 'page');
+        $view = $this->collectionViews->resolve('pages', 'show', 'site.show');
+
+        return $this->render($view, ['page' => $page], 'page');
     }
 
     private function redirectTarget(Redirect $redirect): string
