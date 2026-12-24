@@ -65,9 +65,7 @@ if (! function_exists('media_disk')) {
      *
      * The "media.disk" filter can change it at runtime (e.g. one disk per
      * tenant). Uploads and the URLs of stored files both read it, so they
-     * stay consistent; but a form field stores only a file's path, not its
-     * disk, so changing the disk later makes existing field values resolve
-     * against the new one.
+     * stay consistent when changing disks.
      */
     function media_disk(): string
     {
