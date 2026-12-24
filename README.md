@@ -21,7 +21,7 @@ The original CMS implementation is being separated into a small core and indepen
 ## Package
 
 - Composer package: `minio/core`
-- Laravel service provider: `Minio\\MinioServiceProvider`
+- Laravel service provider: `Minio\MinioServiceProvider`
 - PHP: 8.3+
 - Laravel: 11, 12 and 13
 
