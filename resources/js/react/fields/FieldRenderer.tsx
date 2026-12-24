@@ -3,7 +3,6 @@ import { Icon } from '../components/Icon'
 import { useMediaUrl, useT } from '../lib/app'
 import { errorAt, useForm } from './context'
 import { ContentBuilder } from './ContentBuilder'
-import { FormFieldsBuilder } from './FormFieldsBuilder'
 import { Repeater } from './Repeater'
 import { Conditions, Gallery } from './Collections'
 import { RichTextField } from './RichTextField'
@@ -89,10 +88,6 @@ export function FieldRenderer({ field, value, path, onChange }: Props) {
 
   switch (type) {
     case 'repeater':
-      if (field.ui === 'form_builder') {
-        return <FormFieldsBuilder field={field} value={value} path={path} onChange={onChange} />
-      }
-
       return <Repeater field={field} value={value} path={path} onChange={onChange} />
 
     case 'gallery':

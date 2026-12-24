@@ -1,7 +1,5 @@
 <?php
 
-use Minio\Forms\Guards\HoneypotGuard;
-
 return [
 
     /*
@@ -32,7 +30,6 @@ return [
         'mail' => true,
         'field_groups' => true,
         'block_types' => true,
-        'forms' => true,
     ],
 
     /*
@@ -96,14 +93,6 @@ return [
             .'pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,'
             .'mp4,webm,ogg,mp3,wav'))),
 
-        /*
-        | Files accepted by public form "file" fields. Keep active content
-        | (html, svg, scripts) out of this list. Stored on a private disk.
-        */
-        'form_mimes' => array_filter(explode(',', env('CMS_FORM_MIMES',
-            'jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,odt,ods,txt,csv'))),
-        'form_max_size' => (int) env('CMS_FORM_MAX_SIZE', 5120), // KB
-        'form_disk' => env('CMS_FORM_DISK', 'local'),
     ],
 
     /*
@@ -125,29 +114,6 @@ return [
     'content_builder' => [
         // 0 = unlimited.
         'max_blocks' => (int) env('CMS_MAX_BLOCKS', 0),
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Public forms
-    |--------------------------------------------------------------------------
-    |
-    | "guards": checks run, in order, before a submission is validated and
-    | stored; a guard returning false rejects it as spam (see
-    | Minio\Forms\Guards\FormGuard). Add a captcha by appending your class.
-    |
-    | "notify": send the notification mail to the form's notify_email. Turn it
-    | off to handle FormSubmitted yourself.
-    |
-    | "queue": put the notification mail on the queue instead of sending it
-    | during the request. Needs a running queue worker. Off by default.
-    */
-    'forms' => [
-        'guards' => [
-            HoneypotGuard::class,
-        ],
-        'notify' => (bool) env('CMS_FORMS_NOTIFY', true),
-        'queue' => (bool) env('CMS_FORMS_MAIL_QUEUE', false),
     ],
 
     /*
@@ -200,7 +166,7 @@ return [
     | The package ships no public site templates: the site is rendered by a
     | theme. A theme is a folder inside "path" with a theme.json manifest and,
     | in resources/views, its templates (site/layout.blade.php,
-    | site/home.blade.php, site/show.blade.php, site/forms/show.blade.php,
+    | site/home.blade.php, site/show.blade.php,
     | site/components/header.blade.php, site/components/footer.blade.php and
     | any blocks/*.blade.php). Templates a theme does not provide are looked
     | up in its parent theme and then in the host application's views.

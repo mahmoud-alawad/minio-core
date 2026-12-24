@@ -5,8 +5,6 @@ use Illuminate\Support\Facades\Route;
 use Minio\Http\Controllers\Admin\AuthController;
 use Minio\Http\Controllers\Admin\BlockFieldController;
 use Minio\Http\Controllers\Admin\FieldController;
-use Minio\Http\Controllers\Admin\FormFieldController;
-use Minio\Http\Controllers\Admin\FormSubmissionController;
 use Minio\Http\Controllers\Admin\MailSettingsController;
 use Minio\Http\Controllers\Admin\MediaController;
 use Minio\Http\Controllers\Admin\MenuController;
@@ -160,34 +158,6 @@ Route::middleware(['admin.auth', 'admin.locale', 'admin.2fa', 'admin.spa'])
                 Route::delete('{field}', [BlockFieldController::class, 'destroy'])
                     ->middleware('permission:block_types.update')->name('destroy');
             });
-
-        Route::prefix('forms/{form}/fields')
-            ->name('forms.fields.')
-            ->group(function () {
-                Route::get('create', [FormFieldController::class, 'create'])
-                    ->middleware('permission:forms.update')->name('create');
-                Route::post('/', [FormFieldController::class, 'store'])
-                    ->middleware('permission:forms.update')->name('store');
-                Route::get('{field}/edit', [FormFieldController::class, 'edit'])
-                    ->middleware('permission:forms.update')->name('edit');
-                Route::put('{field}', [FormFieldController::class, 'update'])
-                    ->middleware('permission:forms.update')->name('update');
-                Route::delete('{field}', [FormFieldController::class, 'destroy'])
-                    ->middleware('permission:forms.update')->name('destroy');
-            });
-
-        Route::get('forms/{form}/submissions/export', [FormSubmissionController::class, 'export'])
-            ->middleware('permission:forms.view')->name('forms.submissions.export');
-        Route::delete('forms/{form}/submissions', [FormSubmissionController::class, 'bulkDestroy'])
-            ->middleware('permission:forms.delete')->name('forms.submissions.bulkDestroy');
-        Route::get('forms/{form}/submissions', [FormSubmissionController::class, 'index'])
-            ->middleware('permission:forms.view')->name('forms.submissions.index');
-        Route::get('forms/{form}/submissions/{submission}', [FormSubmissionController::class, 'show'])
-            ->middleware('permission:forms.view')->name('forms.submissions.show');
-        Route::get('forms/{form}/submissions/{submission}/files/{field}', [FormSubmissionController::class, 'download'])
-            ->middleware('permission:forms.view')->name('forms.submissions.download');
-        Route::delete('forms/{form}/submissions/{submission}', [FormSubmissionController::class, 'destroy'])
-            ->middleware('permission:forms.delete')->name('forms.submissions.destroy');
 
         Route::get('media', [MediaController::class, 'index'])
             ->middleware('permission:media.view')->name('media.index');

@@ -25,7 +25,7 @@ export interface Bootstrap {
   resources: Record<string, { uri: string; name: string }>
   navigation: NavSection[]
   strings: Record<string, unknown>
-  /** Other language files (menus, media, forms...) the screens use. */
+  /** Other language files (menus, media...) the screens use. */
   extraStrings: Record<string, unknown>
   /** Public URL prefix of stored uploads, to display a stored path. */
   mediaBase: string
