@@ -1,0 +1,21 @@
+# Dependencies
+/vendor
+/node_modules
+composer.lock
+
+# Built admin assets are committed in public/build so the package works
+# straight after `composer require`. Only the dev-server hot file is ignored.
+/public/hot
+
+# Tooling
+/types
+/.phpunit.cache
+.phpunit.result.cache
+/.idea
+/.vscode
+/.zed
+/.cursor/
+/.codex
+*.log
+.DS_Store
+Thumbs.db

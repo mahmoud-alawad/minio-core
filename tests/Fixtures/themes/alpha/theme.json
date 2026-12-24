@@ -1,0 +1,6 @@
+{
+    "title": "Alpha",
+    "version": "1.0.0",
+    "parent": "testing",
+    "vite": ["resources/css/theme.css"]
+}

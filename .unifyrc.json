@@ -1,0 +1,40 @@
+{
+  "languages": {
+    "blade": {
+      "formatter": "prettier"
+    },
+    "css": {
+      "formatter": "prettier"
+    },
+    "javascript": {
+      "formatter": "prettier"
+    },
+    "json": {
+      "formatter": "prettier"
+    },
+    "markdown": {
+      "formatter": "prettier"
+    },
+    "php": {
+      "formatter": "pint"
+    },
+    "svg": {
+      "formatter": "prettier"
+    },
+    "typescript": {
+      "formatter": "prettier"
+    },
+    "yaml": {
+      "formatter": "prettier"
+    }
+  },
+  "ignore": [
+    "node_modules/**",
+    "vendor/**",
+    "dist/**",
+    "build/**",
+    "storage/**",
+    "bootstrap/cache/**",
+    "public/build/**"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "node_modules/grapesjs/dist/css/grapes.min.css": {
+    "file": "assets/grapes-DPZiZnSR.css",
+    "src": "node_modules/grapesjs/dist/css/grapes.min.css"
+  },
+  "node_modules/grapesjs/dist/grapes.mjs": {
+    "file": "assets/grapes-CjfWhs7z.js",
+    "name": "grapes",
+    "src": "node_modules/grapesjs/dist/grapes.mjs",
+    "isDynamicEntry": true
+  },
+  "resources/js/react/main.tsx": {
+    "file": "assets/main-KdNjX-uY.js",
+    "name": "main",
+    "src": "resources/js/react/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/grapesjs/dist/grapes.mjs"
+    ],
+    "css": [
+      "assets/main-DqN9NV41.css"
+    ]
+  }
+}

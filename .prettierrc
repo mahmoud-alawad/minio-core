@@ -1,0 +1,9 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss", "@shufo/prettier-plugin-blade"],
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "printWidth": 80,
+  "tailwindAttributes": [":class"],
+  "trailingComma": "all"
+}
