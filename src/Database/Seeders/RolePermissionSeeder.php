@@ -624,19 +624,7 @@ class RolePermissionSeeder extends Seeder
                 ],
             ],
 
-            [
-                'name' => [
-                    'it' => 'Elimina moduli',
-                    'en' => 'Delete forms',
-                    'ar' => 'حذف النماذج',
-                ],
-                'slug' => 'forms.delete',
-                'group' => [
-                    'it' => 'Moduli',
-                    'en' => 'Forms',
-                    'ar' => 'النماذج',
-                ],
-                'description' => [
+               'description' => [
                     'it' => 'Consente di eliminare moduli e i relativi invii.',
                     'en' => 'Allows deleting forms and their submissions.',
                     'ar' => 'يسمح بحذف النماذج وإرسالاتها.',

@@ -169,18 +169,7 @@ return [
             'icon' => 'upload',
         ],
 
-        'forms' => [
-            'name' => 'forms',
-            'uri' => 'forms',
-            'controller' => FormController::class,
-            'permission' => 'forms',
-            'module' => 'forms',
-            'label' => 'forms.title',
-            'icon' => 'document',
-            'model' => Form::class,
-            'manage' => 'forms.submissions.manage',
-        ],
-    ],
+   ],
 
     /*
     |--------------------------------------------------------------------------
