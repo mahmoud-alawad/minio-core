@@ -1,14 +1,15 @@
 {
-    "name": "minio/cms",
-    "description": "Minio CMS - a self-contained, module-based content management system for Laravel.",
+    "name": "minio/core",
+    "description": "Minio Core - the extensible foundation for modular CMS packages built on Laravel.",
     "type": "library",
     "keywords": [
         "cms",
         "laravel",
-        "content-management"
+        "core",
+        "modular"
     ],
     "license": "MIT",
-    "homepage": "https://github.com/mahmoud-alawad/minio-cms",
+    "homepage": "https://github.com/mahmoud-alawad/minio-core",
     "authors": [
         {
             "name": "Mahmoud Alawad"
@@ -25,7 +26,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Minio\\": "src/"
+            "Minio\\\\": "src/"
         },
         "files": [
             "src/Support/helpers.php"
@@ -33,13 +34,13 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Minio\\Tests\\": "tests/"
+            "Minio\\\\Tests\\\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Minio\\MinioServiceProvider"
+                "Minio\\\\MinioServiceProvider"
             ]
         }
     },
