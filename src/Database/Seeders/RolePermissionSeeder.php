@@ -626,63 +626,6 @@ class RolePermissionSeeder extends Seeder
 
             [
                 'name' => [
-                    'it' => 'Visualizza moduli',
-                    'en' => 'View forms',
-                    'ar' => 'عرض النماذج',
-                ],
-                'slug' => 'forms.view',
-                'group' => [
-                    'it' => 'Moduli',
-                    'en' => 'Forms',
-                    'ar' => 'النماذج',
-                ],
-                'description' => [
-                    'it' => 'Consente di visualizzare i moduli e i loro invii.',
-                    'en' => 'Allows viewing forms and their submissions.',
-                    'ar' => 'يسمح بعرض النماذج وإرسالاتها.',
-                ],
-            ],
-
-            [
-                'name' => [
-                    'it' => 'Crea moduli',
-                    'en' => 'Create forms',
-                    'ar' => 'إنشاء النماذج',
-                ],
-                'slug' => 'forms.create',
-                'group' => [
-                    'it' => 'Moduli',
-                    'en' => 'Forms',
-                    'ar' => 'النماذج',
-                ],
-                'description' => [
-                    'it' => 'Consente di creare nuovi moduli.',
-                    'en' => 'Allows creating new forms.',
-                    'ar' => 'يسمح بإنشاء نماذج جديدة.',
-                ],
-            ],
-
-            [
-                'name' => [
-                    'it' => 'Modifica moduli',
-                    'en' => 'Update forms',
-                    'ar' => 'تعديل النماذج',
-                ],
-                'slug' => 'forms.update',
-                'group' => [
-                    'it' => 'Moduli',
-                    'en' => 'Forms',
-                    'ar' => 'النماذج',
-                ],
-                'description' => [
-                    'it' => 'Consente di modificare i moduli e i loro campi.',
-                    'en' => 'Allows updating forms and their fields.',
-                    'ar' => 'يسمح بتعديل النماذج وحقولها.',
-                ],
-            ],
-
-            [
-                'name' => [
                     'it' => 'Elimina moduli',
                     'en' => 'Delete forms',
                     'ar' => 'حذف النماذج',
@@ -845,10 +788,6 @@ class RolePermissionSeeder extends Seeder
                     'media.create',
                     'media.delete',
 
-                    'forms.view',
-                    'forms.create',
-                    'forms.update',
-                    'forms.delete',
                 ])
                 ->pluck('id')
         );

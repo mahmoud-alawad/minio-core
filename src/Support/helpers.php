@@ -111,17 +111,6 @@ if (! function_exists('media_url')) {
     }
 }
 
-if (! function_exists('form_upload_disk')) {
-    /**
-     * The private filesystem disk that public form uploads are stored on.
-     * Files there are served only through the admin download route.
-     */
-    function form_upload_disk(): string
-    {
-        return config('cms.uploads.form_disk', 'local');
-    }
-}
-
 if (! function_exists('media_record')) {
     /**
      * The media library record behind a stored path (memoised per request).
